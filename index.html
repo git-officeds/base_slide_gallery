@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery Carousel</title>
+    <style>
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- カルーセルギャラリー本体 -->
+        <div class="carousel-container">
+            <div class="carousel-viewport">
+                <div class="carousel-track">
+                    <!-- スライド 1 -->
+                    <div class="carousel-slide">
+                        <div class="slide-media">
+                            <img src="gallery/20260709_01.jpg" alt="Gallery Image 1" class="slide-image">
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">朝霧に包まれた神秘的な森の小道。木漏れ日が静かに地面を照らします。</p>
+                        </div>
+                    </div>
+                    <!-- スライド 2 -->
+                    <div class="carousel-slide">
+                        <div class="slide-media">
+                            <img src="gallery/20260709_02.jpg" alt="Gallery Image 2" class="slide-image">
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">高層ビル群が放つ光の海。未来都市を思わせるダイナミックな夜の表情です。</p>
+                        </div>
+                    </div>
+                    <!-- スライド 3 -->
+                    <div class="carousel-slide">
+                        <div class="slide-media">
+                            <img src="gallery/20260709_03.jpg" alt="Gallery Image 3" class="slide-image">
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">黄金色に染まる水平線と、静かに押し寄せる波。穏やかな時間が流れます。</p>
+                        </div>
+                    </div>
+                    <!-- スライド 4 -->
+                    <div class="carousel-slide">
+                        <div class="slide-media">
+                            <img src="gallery/20260709_04.jpg" alt="Gallery Image 4" class="slide-image">
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">雲海を眼下に見下ろす壮大な山頂の景色。自然の圧倒的なスケールを感じさせます。</p>
+                        </div>
+                    </div>
+                    <!-- スライド 5 -->
+                    <div class="carousel-slide">
+                        <div class="slide-media">
+                            <img src="gallery/20260709_05.jpg" alt="Gallery Image 5" class="slide-image">
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">満開の桜が描くピンク色のトンネル。春の訪れを告げる華やかな景色です。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- スライドボタン（左右矢印） -->
+            <button class="carousel-control prev" aria-label="前の画像へ">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button class="carousel-control next" aria-label="次の画像へ">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <!-- インジケーター -->
+            <div class="carousel-indicators">
+                <button class="indicator-dot active" aria-label="画像1を表示"></button>
+                <button class="indicator-dot" aria-label="画像2を表示"></button>
+                <button class="indicator-dot" aria-label="画像3を表示"></button>
+                <button class="indicator-dot" aria-label="画像4を表示"></button>
+                <button class="indicator-dot" aria-label="画像5を表示"></button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

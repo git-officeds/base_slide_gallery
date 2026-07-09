@@ -1,0 +1,209 @@
+@charset "UTF-8";
+
+/****************************************
+  カルーセルスライド　フォトギャラリー
+****************************************/
+.carousel-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.carousel-container {
+    position: relative;
+    width: 100%;
+    background-color: transparent;
+    border-radius: 20px;
+    overflow: visible; /* To allow indicators and controls to display nicely */
+}
+
+/* Carousel Viewport (Aspect Ratio 4:3) */
+.carousel-viewport {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 20px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    scrollbar-width: none; /* Firefox */
+}
+
+.carousel-viewport::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* Carousel Track */
+.carousel-track {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* Carousel Slide */
+.carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Slide Media Area */
+.slide-media {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    padding: 10px;
+    position: relative;
+}
+
+/* Slide Image (Contain, original size fallback) */
+.slide-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none; /* Prevents default image dragging */
+    transition: transform 0.3s ease;
+}
+
+/* Slide Caption */
+.slide-caption {
+    background-color: transparent;
+    color: #212529;
+    padding: 0px 24px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.caption-text {
+    font-size: 0.9rem;
+    color: #495057;
+    line-height: 1.5;
+}
+
+/* Carousel Controls (Buttons) */
+.carousel-control {
+    position: absolute;
+    top: calc(50% - 40px); /* Positioned relative to the media center (approximate, since caption is at bottom) */
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #212529;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.carousel-control:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.15);
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.carousel-control:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-control.prev {
+    left: -64px;
+}
+
+.carousel-control.next {
+    right: -64px;
+}
+
+/* Tablet & Mobile: Position buttons inside to prevent shrinking the gallery */
+@media (max-width: 960px) {
+
+    .carousel-control {
+        width: 42px;
+        height: 42px;
+        top: calc(50% - 35px);
+    }
+    
+    .carousel-control.prev {
+        left: 16px;
+    }
+    
+    .carousel-control.next {
+        right: 16px;
+    }
+}
+
+.carousel-control svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease;
+}
+
+.carousel-control.prev:hover svg {
+    transform: translateX(-2px);
+}
+
+.carousel-control.next:hover svg {
+    transform: translateX(2px);
+}
+
+/* Carousel Indicators (Positioned below the container) */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #dee2e6;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+}
+
+.indicator-dot:hover {
+    background-color: #adb5bd;
+    transform: scale(1.2);
+}
+
+.indicator-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background-color: #495057; /* Fallback */
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); /* Premium Gradient */
+    box-shadow: 0 2px 8px rgba(79, 172, 254, 0.4);
+}
+
+@media (max-width: 520px){
+    .carousel-viewport {
+        aspect-ratio: 1 / 1;
+    }
+}
